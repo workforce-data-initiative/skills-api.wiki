@@ -28,7 +28,7 @@ The purpose of this wiki page is to provide a central point for communicating th
 ## Current Base URL
 Note that this is a temporary Amazon Cloudfront URL, so it will be subject to change:
 
-https://ezubljz4ob.execute-api.us-east-1.amazonaws.com/production
+https://h7y2ax00s1.execute-api.us-east-1.amazonaws.com/production/
 
 ## Endpoint Descriptions
 The endpoints shown here are a duplication of the current endpoints targeted for the minimally viable product (MVP). Please refer to the canonical API document found [here](https://docs.google.com/document/d/1IeMPWWPOv1P0mDe7MYGrPxjhb5Qz-R-vqBSSObDDJug/edit#).
