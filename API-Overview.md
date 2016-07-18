@@ -2,11 +2,13 @@
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Current Base URL](#current-base-url)
-3. [Endpoint Description](#endpoint-description)
-4. [API Usage](#api-usage)
+3. [Swagger Specification](#swagger-specification)
+4. [Test Client](#test-client)
+5. [Endpoint Description](#endpoint-description)
+6. [API Usage](#api-usage)
    - [Request and Response Formats](#request-and-response-formats)
    - [Specifying API Version](#specifying-api-version)
-5. [Endpoints Usage](#endpoints-usage)
+7. [Endpoints Usage](#endpoints-usage)
     - [Job Title Autocomplete](#1-job-title-autocomplete)
     - [Normalize Job Title](#2-normalize-job-title)
     - [Get Job Titles from O*NET Code](#3-get-job-titles-from-onet-code)
@@ -28,7 +30,18 @@ The purpose of this wiki page is to provide a central point for communicating th
 ## Current Base URL
 Note that this is a temporary Amazon Cloudfront URL, so it will be subject to change:
 
-https://h7y2ax00s1.execute-api.us-east-1.amazonaws.com/production/
+https://dt9lp733se.execute-api.us-west-2.amazonaws.com/production/v1.0/
+
+## Swagger Specification
+Swagger specification is available at:
+
+https://dt9lp733se.execute-api.us-west-2.amazonaws.com/production/v1.0/api/spec.json
+
+## Test Client
+A simple test-client generated based on the Swagger specification is available at:
+
+https://dt9lp733se.execute-api.us-west-2.amazonaws.com/production/v1.0/api/spec.html
+
 
 ## Endpoint Descriptions
 The endpoints shown here are a duplication of the current endpoints targeted for the minimally viable product (MVP). Please refer to the canonical API document found [here](https://docs.google.com/document/d/1IeMPWWPOv1P0mDe7MYGrPxjhb5Qz-R-vqBSSObDDJug/edit#).
