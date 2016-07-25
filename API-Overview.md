@@ -27,21 +27,17 @@
 ## Introduction
 The purpose of this wiki page is to provide a central point for communicating the architecture of the Open Skills API and soliciting feedback from stakeholders.
 
-## Current Base URL
-Note that this is a temporary Amazon Cloudfront URL, so it will be subject to change:
-
-https://dt9lp733se.execute-api.us-west-2.amazonaws.com/production/v1.0/
+## Base URL
+The base URL for the most recent version of the API can be found at:
+http://52.12.156.193/v1/
 
 ## Swagger Specification
 Swagger specification is available at:
+http://52.12.156.193/v1/spec/skills-api.json
 
-https://dt9lp733se.execute-api.us-west-2.amazonaws.com/production/v1.0/api/spec.json
-
-## Test Client
-A simple test-client generated based on the Swagger specification is available at:
-
-https://dt9lp733se.execute-api.us-west-2.amazonaws.com/production/v1.0/api/spec.html
-
+## Swagger UI Test Client
+A simple test client using Swagger UI is available at:
+http://52.12.156.193/v1/spec/
 
 ## Endpoint Descriptions
 The endpoints shown here are a duplication of the current endpoints targeted for the minimally viable product (MVP). Please refer to the canonical API document found [here](https://docs.google.com/document/d/1IeMPWWPOv1P0mDe7MYGrPxjhb5Qz-R-vqBSSObDDJug/edit#).
