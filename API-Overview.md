@@ -70,16 +70,16 @@ The present version of the API does not require any kind of user auth (to be imp
 
 - Specify the API version number by the endpoint:
 ```
- curl -X GET /path/to/api/v1.0/skills
+ curl -X GET /path/to/api/v1/skills
 ```
 - Specify a custom header `api-version` as a part of the request:
 ```
-curl -H "api-version: 1.0" -X GET /path/to/api/skills
+curl -H "api-version: 1" -X GET /path/to/api/skills
 ```
 - Specify the version number a part of the `Accept` header:
 
 ```
-curl -H "Accept: application/vnd.openskills.v1.0+json" -X GET /path/to/api/skills"
+curl -H "Accept: application/vnd.openskills.v1+json" -X GET /path/to/api/skills"
 ```
 Note that the URL redirects for handling the redirects to the appropriate API version via headers requires further configuration before being made active. For testing purposes, users are encouraged to use the first method shown.
 
@@ -99,7 +99,7 @@ Note that the URL redirects for handling the redirects to the appropriate API ve
 
 #### Retrieve a collection of job titles that begin with a specific string. 
 ```
-curl -X GET /path/to/api/v1.0/jobs/autocomplete?begins_with="software"
+curl -X GET /path/to/api/v1/jobs/autocomplete?begins_with="software"
 ```
 ```
 [
@@ -132,7 +132,7 @@ curl -X GET /path/to/api/v1.0/jobs/autocomplete?begins_with="software"
 ```
 #### Retrieve a collection of job titles that contains a specific string. 
 ```
-curl -X GET /path/to/api/v1.0/jobs/autocomplete?contains="software"
+curl -X GET /path/to/api/v1/jobs/autocomplete?contains="software"
 ```
 ```
 [
@@ -165,7 +165,7 @@ curl -X GET /path/to/api/v1.0/jobs/autocomplete?contains="software"
 ```
 #### Retrieve a collection of job titles that end with a specific string. 
 ```
-curl -X GET /path/to/api/v1.0/jobs/autocomplete?ends_with="software"
+curl -X GET /path/to/api/v1/jobs/autocomplete?ends_with="software"
 ```
 ```
 [
@@ -210,7 +210,7 @@ curl -X GET /path/to/api/v1.0/jobs/autocomplete?ends_with="software"
 
 #### Retrieve a collection of "unusual" job titles based on a partial or full match of a specified title. 
 ```
-curl -X GET /path/to/api/v1.0/jobs/normalize?title="ninja"
+curl -X GET /path/to/api/v1/jobs/normalize?title="ninja"
 ```
 ```
 [
@@ -266,7 +266,7 @@ curl -X GET /path/to/api/v1.0/jobs/normalize?title="ninja"
 
 #### Retrieve a job by specifying it's O*NET code.
 ```
-curl -X GET /path/to/api/v1.0/jobs/41-3031.00
+curl -X GET /path/to/api/v1/jobs/41-3031.00
 ```
 ```
 {
@@ -322,7 +322,7 @@ curl -X GET /path/to/api/v1.0/jobs/41-3031.00
 
 #### Retrieve a collection of skills that begin with a specific string. 
 ```
-curl -X GET /path/to/api/v1.0/skills/autocomplete?begins_with="java"
+curl -X GET /path/to/api/v1/skills/autocomplete?begins_with="java"
 ```
 ```
 [
@@ -338,7 +338,7 @@ curl -X GET /path/to/api/v1.0/skills/autocomplete?begins_with="java"
 ```
 #### Retrieve a collection of skills that contain a specific string. 
 ```
-curl -X GET /path/to/api/v1.0/skills/autocomplete?contains="java"
+curl -X GET /path/to/api/v1/skills/autocomplete?contains="java"
 ```
 ```
 [
@@ -402,7 +402,7 @@ curl -X GET /path/to/api/v1.0/skills/autocomplete?contains="java"
 ```
 #### Retrieve a collection of skills that end with a specific string. 
 ```
-curl -X GET /path/to/api/v1.0/skills/autocomplete?ends_with="java"
+curl -X GET /path/to/api/v1/skills/autocomplete?ends_with="java"
 ```
 ```
 [
@@ -433,7 +433,7 @@ curl -X GET /path/to/api/v1.0/skills/autocomplete?ends_with="java"
 
 #### Retrieve a collection of skill names that match a given string.
 ```
-curl -X GET /path/to/api/v1.0/skills/normalize?title="java"
+curl -X GET /path/to/api/v1/skills/normalize?title="java"
 ```
 ```
 [
@@ -510,7 +510,7 @@ curl -X GET /path/to/api/v1.0/skills/normalize?title="java"
 
 #### Retrieve a collection of job titles that begin with a specific string. 
 ```
-curl -X GET /path/to/api/v1.0/skills/13-2011.01
+curl -X GET /path/to/api/v1/skills/13-2011.01
 ```
 ```
 {
@@ -545,7 +545,7 @@ curl -X GET /path/to/api/v1.0/skills/13-2011.01
 
 #### Retrieve a collection of job titles that begin with a specific string. 
 ```
-curl -X GET /path/to/api/v1.0/jobs/2995ce54b9dd5944b0528b734cfc5b6d/related_skills
+curl -X GET /path/to/api/v1/jobs/2995ce54b9dd5944b0528b734cfc5b6d/related_skills
 ```
 ```
 {
@@ -580,7 +580,7 @@ curl -X GET /path/to/api/v1.0/jobs/2995ce54b9dd5944b0528b734cfc5b6d/related_skil
 
 #### Retrieve a collection of job titles that relate to a specific job. 
 ```
-curl -X GET /path/to/api/v1.0/jobs/2995ce54b9dd5944b0528b734cfc5b6d/related_jobs
+curl -X GET /path/to/api/v1/jobs/2995ce54b9dd5944b0528b734cfc5b6d/related_jobs
 ```
 ```
 {
@@ -624,7 +624,7 @@ curl -X GET /path/to/api/v1.0/jobs/2995ce54b9dd5944b0528b734cfc5b6d/related_jobs
 
 #### Retrieve a collection of job titles that begin with a specific string. 
 ```
-curl -X GET /path/to/api/v1.0/skills/2c77c703bd66e104c78b1392c3203362/related_jobs
+curl -X GET /path/to/api/v1/skills/2c77c703bd66e104c78b1392c3203362/related_jobs
 ```
 ```
 {
@@ -670,7 +670,7 @@ curl -X GET /path/to/api/v1.0/skills/2c77c703bd66e104c78b1392c3203362/related_jo
 
 #### Retrieve a collection of skills related to a given skill uuid.
 ```
-curl -X GET /path/to/api/v1.0/skills/4d70921065c00a293597936b693345aa/related_skills
+curl -X GET /path/to/api/v1/skills/4d70921065c00a293597936b693345aa/related_skills
 ```
 ```
 {
@@ -727,7 +727,7 @@ curl -X GET /path/to/api/v1.0/skills/4d70921065c00a293597936b693345aa/related_sk
 
 #### Retrieve the details of a skill. 
 ```
-curl -X GET /path/to/api/v1.0/skills/4d70921065c00a293597936b693345aa
+curl -X GET /path/to/api/v1/skills/4d70921065c00a293597936b693345aa
 ```
 ```
 {
@@ -749,7 +749,7 @@ curl -X GET /path/to/api/v1.0/skills/4d70921065c00a293597936b693345aa
 
 #### Retrieve a collection of job titles that are associated with a specified job uuid. 
 ```
-curl -X GET /path/to/api/v1.0/jobs/5d12ef84fe6bc1ead14db1b113188625
+curl -X GET /path/to/api/v1/jobs/5d12ef84fe6bc1ead14db1b113188625
 ```
 ```
 {
@@ -840,7 +840,7 @@ curl -X GET /path/to/api/v1.0/jobs/5d12ef84fe6bc1ead14db1b113188625
 
 #### Retrieve a collection of job titles that begin with a specific string. 
 ```
-curl -X GET /path/to/api/v1.0/jobs
+curl -X GET /path/to/api/v1/jobs
 ```
 ```
 [
@@ -884,7 +884,7 @@ curl -X GET /path/to/api/v1.0/jobs
 
 #### Retrieve a collection of skills. 
 ```
-curl -X GET /path/to/api/v1.0/skills
+curl -X GET /path/to/api/v1/skills
 ```
 ```
 [
