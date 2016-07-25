@@ -1,1 +1,1 @@
-Welcome to the skills-api wiki!
+#Welcome to the Open Skills API Wiki Page
