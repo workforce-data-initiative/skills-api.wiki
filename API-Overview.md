@@ -29,15 +29,15 @@ The purpose of this wiki page is to provide a central point for communicating th
 
 ## Base URL
 The base URL for the most recent version of the API can be found at:
-http://52.12.156.193/v1/
+http://api.dataatwork.org/v1/
 
 ## Swagger Specification
 Swagger specification is available at:
-http://52.12.156.193/v1/spec/skills-api.json
+http://api.dataatwork.org/v1/spec/skills-api.json
 
 ## Swagger UI Test Client
 A simple test client using Swagger UI is available at:
-http://52.12.156.193/v1/spec/
+http://api.dataatwork.org/v1/spec/
 
 ## Endpoint Descriptions
 The endpoints shown here are a duplication of the current endpoints targeted for the minimally viable product (MVP). Please refer to the canonical API document found [here](https://docs.google.com/document/d/1IeMPWWPOv1P0mDe7MYGrPxjhb5Qz-R-vqBSSObDDJug/edit#).
