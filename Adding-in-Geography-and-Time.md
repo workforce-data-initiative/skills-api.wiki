@@ -38,8 +38,6 @@ The idea that we want to control database storage capacity as the project grows 
 
 1. Small win: If we can decide on quarter and metro area/state as the most granular we get, those ids can easily be smallints.
 
-2. We could store change over time, instead of each geo/job combo every quarter. For instance, does the fact that the job title Software Engineer exists in the Chicago metro area really change from quarter to quarter? How about the skills needed to be a software engineer in the Chicago area? I doubt the list of skills will fully change from quarter to quarter, so what if we stored a baseline and then deviations from the baseline? Fully store the skills needed at year 1, and then only store what changed each year. 
-
-The same goes for geography. For software engineer, won't most of the skills be the same for different geographies? We could compute some sort of baseline per job title, store that, and then store geographic deviations from that.
+2. We could store change over time, instead of each geo/job combo every quarter. For instance, does the fact that the job title Software Engineer exists in the Chicago metro area really change from quarter to quarter? How about the skills needed to be a software engineer in the Chicago area? I doubt the list of skills will fully change from quarter to quarter, so what if we stored a baseline and then deviations from the baseline? Fully store the skills needed at year 1, and then only store what changed each year.  The same goes for geography. For software engineer, won't most of the skills be the same for different geographies?
 
 3. Complex historical queries could be computed on-demand instead of cached; if we know how to compute through grabbing the correct time/geography data from S3, do we really need to store computed versions of all of them?
