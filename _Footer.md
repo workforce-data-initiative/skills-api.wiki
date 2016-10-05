@@ -26,6 +26,7 @@ Thoughts/Proposal
 * Get permission/see if we already have it in place to release Job Titles from data partners, if so, release as a living versioned table quarterly. This sets us up for the next point:
 * "Grow the benchmark virally": Require that research partners release/provide annotated job normalization test data, specifically for each test instance: a) their machine readable _representation_ of the instance (e.g. a vector) b) human readable representation of the instance (e.g., the unnormalized job title), c) the correct job title (probably noisy) and d) the research partner's normalized job title.
 * We then build upon the test set, validate it and improve it, by using an active learning framework, with human annotators, to compare (b) to (c) (improves normalized labeling), (c) to (d) (finds where correct title is in fact wrong). Can we ask users to go from wrong (d) to correct (c), from wrong (c) to correct (c)?
+* The representations in (a) are used w/in the active learning frame work to only request labeling for those instances were the confidence is low (or between class boundaries). This allows us to use highly confidence instances as additional labeled data, adding to the benchmark dataset, w/o requiring human intervention. 
 * Furthermore, the full test instance data are made (anonymously) available as partner representations for follow on research (think transfer learning, EDA analysis, etc. etc.) by the world.
 
 Why do this?
