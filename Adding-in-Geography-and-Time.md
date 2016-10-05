@@ -11,24 +11,24 @@ We should just be able to store quarter. There might be more granular data durin
 
 ##Schema Additions
 ###Quarters
-id
-name
+* id
+* name
 
 ###Geographies
-id
-geography_type
-geography_name
+* id
+* geography_type
+* geography_name
 
 ###JobPresence
-geography_id
-quarter_id
-job_uuid
-num_jobs? (min_jobs? max_jobs? boolean? S/M/L?)
+* geography_id
+* quarter_id
+* job_uuid
+* num_jobs? (min_jobs? max_jobs? boolean? S/M/L?)
 
 (Future)
 ###Geography_Shapes
-id
-geom
+* id
+* geom
 
 ## Notes on Storage Capacity
 The idea that we want to control database storage capacity as the project grows has come up. Here are some unrelated ideas I have on this.
