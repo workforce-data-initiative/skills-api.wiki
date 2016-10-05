@@ -9,6 +9,9 @@ At some point in the future, we can join state with metro area, so if a user wan
 
 We should just be able to store quarter. There might be more granular data during processing time, but that can be aggregated to quarter in the database.
 
+## What do we store for each job title per time/geo?
+We have numbers of jobs, but we can't really just add up jobs from different sources and call it the total because there would be duplicates between sources, among other reasons. Do we just store the fact that the job title exists? Or some simple way to denote volume of jobs, so we can make a job title with 1000 instances appear higher than a job title with 1 instance? For instance, normalizing to 1-5?
+
 ##Schema Additions
 ###Quarters
 * id
@@ -25,14 +28,13 @@ We should just be able to store quarter. There might be more granular data durin
 * job_uuid
 * num_jobs? (min_jobs? max_jobs? boolean? S/M/L?)
 
-(Future)
+##Future Schema Additions
 ###Geography_Shapes
 * id
 * geom
 
 ## Notes on Storage Capacity
 The idea that we want to control database storage capacity as the project grows has come up. Here are some unrelated ideas I have on this.
-
 
 1. Small win: If we can decide on quarter and metro area/state as the most granular we get, those ids can easily be smallints.
 
