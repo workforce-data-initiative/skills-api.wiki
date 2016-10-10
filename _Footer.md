@@ -46,7 +46,7 @@ Why do this?
 ## Normalizer Testing
 * Assume normalizer results can be described by binomial distribution, take the statistic over marking results as correct/not correct from:
 * Normalizer query on results of the same type (e.g., return N results of the same normalized job title, ask someone to mark them)
-* Normalizer query on random (under stratified sample) results (e.g. stratified sample of job titles)
+* Normalizer query on stratified random sample (e.g. stratified sample of job titles)
 * Estimate confidence interval for proportion correct results.
 * From reference below and assumptions we can use N = 30 or even smaller values.
 * Would be nice we could wrap up a sample, user labelling into an app of sorts (pre skills tinder)
