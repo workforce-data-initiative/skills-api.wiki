@@ -43,4 +43,12 @@ Why do this?
 * Can improve searching on Elasticsearch solution, provide @Sam Leitner with a temp ES instance to improve search querying, get different perspective on improving data quality
 * Could do query expansion, a la `hypernym_product`  https://github.com/workforce-data-initiative/labor/blob/master/scripts/job_normalizer/esa_jobtitle_normalizer.py#L58-L67 to improve results
 
+## Normalizer Testing
+* Assume normalizer results can be described by binomial distribution, take the statistic over marking results as correct/not correct from:
+* Normalizer query on results of the same type (e.g., return N results of the same job title, ask someone to mark them)
+* Normalizer query on random (under stratified sample) results (e.g. stratified sample of job titles)
+* Estimate confidence interval for proportion correct results.
+* From reference below and assumptions we can use N = 30 or even smaller values.
+* Would be nice we could wrap up a sample, user labelling into an app of sorts (pre skills tinder)
+* references: ["Approximate Is Better than "Exact" for Interval Estimation of Binomial Proportions."](http://www.stat.ufl.edu/~aa/articles/agresti_coull_1998.pdf) Alan Agresti; Brent A. Coull." and [Wilson's Score](https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval#Wilson_score_interval_with_continuity_correction).
 ***
