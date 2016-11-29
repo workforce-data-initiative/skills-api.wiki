@@ -17,5 +17,5 @@ In short, a jumping off pint for goals of skill relevance include:
 ## Design
 This is a rough sketch of possible approaches to meeting the goals
 * Geographic relevance: frequency of skill occurrence within Metropolitan Statistical Area (MSA), interested in outliers: very high and very low frequency skill occurrences
-* Occupational relevance: criticality to an occupation
-* Challengingness/hard-to-learn: level of education, effort required to obtain minimal competence in skill
+* Occupational relevance: criticality to an occupation, centrality measure of skill clusters
+* Challengingness/hard-to-learn: level of education, effort required to obtain minimal competence in skill, education level of those holding this skill
