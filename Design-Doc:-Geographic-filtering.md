@@ -15,6 +15,7 @@ In the database, this is stored in the jobs_importance table:
 
 ## Next steps
 
+### Jobs endpoints
 If we don't wish to change this definition of job importance at this time, it should be applicable to all of the job-based endpoints:
 * `/jobs` can optionally take a FIPs code, and paginate through all jobs that have a >0 importance score. I think this would make sense to order by geographic importance because there is nothing else to order by
 * `/jobs/{id}/related_job` can optionally take a FIPS code, and paginate through only the related jobs that also have a >0 importance score. In the absence of other ordering (it looks like this is offloaded to the DB for now) maybe we can order by geographic importance here.
@@ -27,7 +28,7 @@ Other notes:
 * We can expose the geographic importance score in the returned job entry if a FIPS code is given.
 * We can pick a threshold for job importance above 0 and use it instead.
 
-## Skill endpoints
+### Skill endpoints
 I'll attempt to define geographic relevance for a skill in the same simple manner as we are currently implementing for job titles. There is the room for more complication here, as not only is there the axis of 'number of jobs in geography that require this skill at all', but also 'how relevant are these skills to these jobs'? If a skill is 0.01 important to 95% of the jobs in a geography, how does that compare to a skill that is 0.4 important to 25% of the jobs in a geography?
 
 Here are some proposed approaches:
@@ -41,4 +42,5 @@ Given the definitions of importance for both jobs and skills above, we shouldn't
 
 A lot of the work is just in constructing queries within the API endpoints. There is some opportunity for reuse here (I think SQLAlchemy allows you to encapsulate the join and filtering in a clause that is reused) but given that each endpoint constructs its queries in a different way, there is no quick way I know of to integrate this into each endpoint.
 
-Furthermore, we can talk about increasing the size of the dataset used to calculate the jobs_importance table. The common schema processing probably isn't mature enough to power this in the two-week cycle that we want to deliver, so using the current data in jobs_importance might be the way to go.
+### Processing side
+We can talk about increasing the size of the dataset used to calculate the jobs_importance table. The common schema processing probably isn't mature enough to power this in the two-week cycle that we want to deliver, so using the current data in jobs_importance might be the way to go.
