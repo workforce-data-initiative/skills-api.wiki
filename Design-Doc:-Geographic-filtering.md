@@ -18,7 +18,7 @@ In the database, this is stored in the jobs_importance table:
 ### Jobs endpoints
 If we don't wish to change this definition of job importance at this time, it should be applicable to all of the job-based endpoints:
 * `/jobs` can optionally take a FIPs code, and paginate through all jobs that have a >0 importance score. I think this would make sense to order by geographic importance because there is nothing else to order by
-* `/jobs/{id}/related_job` can optionally take a FIPS code, and paginate through only the related jobs that also have a >0 importance score. In the absence of other ordering (it looks like this is offloaded to the DB for now) maybe we can order by geographic importance here.
+* `/jobs/{id}/related_jobs` can optionally take a FIPS code, and paginate through only the related jobs that also have a >0 importance score. In the absence of other ordering (it looks like this is offloaded to the DB for now) maybe we can order by geographic importance here.
 * `/jobs/autocomplete` can optionally take a FIPS code and only suggest autocompleted job titles if the job title has a >0 importance score.  In the absence of other ordering (it looks like this is offloaded to the DB for now) maybe we can order by geographic importance here.
 * `/jobs/normalize` can optionally take a FIPS code and only suggest normalized job titles if the job title has a >0 importance score. ordering is interesting here, because the normalizer is giving its own score to order by, and is paginating from Elasticsearch. We would need to index the job importance scores into Elasticsearch if we want to incorporate that ordering. This probably isn't worth pursuing at the moment. 
 * `/jobs/unusual_titles` can probably be skipped
@@ -35,6 +35,14 @@ Here are some proposed approaches:
 * Don't weight skills by importance to the jobs directly, but do implement a threshold to reduce noise. We've already gotten feedback that the skill lists are noisy, so we can pick some threshold, and make the geographic score `(# of job titles in geography that deem this skill important) / (# of job titles in geography)`
 * Weight by both importance of skill to job title and importance of job title to geography. Since these are both captured in normalized scores, what would happen if we multiplied them together? Using the example above, you would be comparing `0.01*0.95 = 0.0095` to `0.4 * 0.25 = 0.1`
 This score can be thresholded and ordered on. In this way, we can de facto exclude both skills that are barely relevant to jobs and skills that are relevant to jobs that are barely relevant in the geography.
+
+Assuming either of these approaches, the endpoints would then look like this:
+* `/jobs/{id}/related_skills` can optionally take a FIPS code and then only return skills that are present/relevant in the given geography. Since there is an existing ordering here, we have to figure out how to mix them.
+* `/skills` can optionally take a FIPS code and paginate through skills in the given geography, probably ordered by importance to the geography
+* `/skills/{id}` can optionally take a FIPS code and only return the skill if it is present/relevant in the geography - this is what jobs/{id} does, but I'm just as skeptical about the utility of this query as I am for the jobs version.
+* `/skills/{id}/related_skills` can optionally take a FIPs code and then only return skills that are present/relevant in the given geography. I'm not seeing an existing ordering here, so we can use geographical importance 
+* `/skills/autocomplete` can optionally take a FIPS code and only return autocomplete suggestions that are present/relevant in a given geography. No ordering here yet so we can use geographical importance.
+* `/skills/normalize` can optionally take a FIPS code and only return normalization suggestions that are present/relevant in a given geography. We don't have a sophisticated definition of this endpoint yet (it looks similar to autocomplete), so I think we can order by geographical importance too.
 
 ## Implementation
 ### API side
