@@ -41,4 +41,4 @@ Given the definitions of importance for both jobs and skills above, we shouldn't
 
 A lot of the work is just in constructing queries within the API endpoints. There is some opportunity for reuse here (I think SQLAlchemy allows you to encapsulate the join and filtering in a clause that is reused) but given that each endpoint constructs its queries in a different way, there is no quick way I know of to integrate this into each endpoint.
 
-Furthermore, we can talk about increasing the size of the dataset used to calculate the jobs_importance table. The common schema processing probably isn't mature enough to use
+Furthermore, we can talk about increasing the size of the dataset used to calculate the jobs_importance table. The common schema processing probably isn't mature enough to power this in the two-week cycle that we want to deliver, so using the current data in jobs_importance might be the way to go.
