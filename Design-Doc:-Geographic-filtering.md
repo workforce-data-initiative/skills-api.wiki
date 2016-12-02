@@ -25,6 +25,12 @@ If we don't wish to change this definition of job importance at this time, it sh
 
 Other notes:
 * We can expose the geographic importance score in the returned job entry if a FIPS code is given.
-* We can pick a threshold for job importance above 0 and use it.
+* We can pick a threshold for job importance above 0 and use it instead.
 
-This leaves the skill endpoints...
+## Skill endpoints
+I'll attempt to define geographic relevance for a skill in the same simple manner as we are currently implementing for job titles. There is the room for more complication here, as not only is there the axis of 'number of jobs in geography that require this skill at all', but also 'how relevant are these skills to these jobs'? If a skill is 0.01 important to 95% of the jobs in a geography, how does that compare to a skill that is 0.4 important to 25% of the jobs in a geography?
+
+Here are some proposed approaches:
+* Don't weight skills by importance to the jobs directly, but do implement a threshold to reduce noise. We've already gotten feedback that the skill lists are noisy, so we can pick some threshold, and make the geographic score `(# of job titles in geography that deem this skill important) / (# of job titles in geography)`
+* Weight by both importance of skill to job title and importance of job title to geography. Since these are both captured in normalized scores, what would happen if we multiplied them together? Using the example above, you would be comparing `0.01*0.95 = 0.0095` to `0.4 * 0.25 = 0.1`
+This score can be thresholded and ordered on. In this way, we can de facto exclude both skills that are barely relevant to jobs and skills that are relevant to jobs that are barely relevant in the geography.
