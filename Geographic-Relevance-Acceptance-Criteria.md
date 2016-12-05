@@ -3,4 +3,4 @@ In order to provide pervasive geographic filtering throughout the Open Skills AP
 - Job listings are representative of the nation's jobs as a whole. This involves both taking in data from several data partners, and checking distribution of ONET occupations against QWI data.
 - The data is deduplicated
 
-Question: Is it possible to define this properly without tackling quarterly time partioning?
+Question: Is it possible, given the representativeness criteria, to define this properly without tackling quarterly time partitioning?
