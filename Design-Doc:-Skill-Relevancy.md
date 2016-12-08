@@ -10,12 +10,22 @@ Many users want to understand skills in terms of their local geography, so asses
 
 ## Possible Design Goals
 In short, a jumping off pint for goals of skill relevance include:
-* Rank ordering a list of skills according to importance
+* Rank ordering a list of skills according to importance/criticality/demand
 * Hinting at why a skill is important (geography, uniqueness, challenging)
-* Imposing a context on skills relevance: geographical region, uniqueness within occupations, challenging/hard-to-learn
+* Imposing a context on skills relevance: geographical region, uniqueness within occupations, challenging/hard-to-learn. Alternative contexts might be skills demanded by employers, relevance to general critical skills (e.g., will learning this skill also help me learn a critical path skill).
 
 ## Design
 This is a rough sketch of possible approaches to meeting the goals
+
+### Design: Implementation
+#### WDI Graph
+* Consider the universe of skills, jobs, geography, quarters as a simple undirected graph for now.
+* This graph is completely normalized (no private data provider information is directly shared) and shared as a open WDI data asset (?) for researchers, developer partners. This is in contrast to Google's Jobs private ontology. 
+* The definition of relevance may then be found in any (or a combination thereof) metrics from [social network analysis](https://en.wikipedia.org/wiki/Social_network_analysis).
+* For example, as a starting point, the distribution of in/out edges to a job node, as compared to its job neighborhood, might indicate if a job relevant in terms of forward career progression. This can be placed within context of geography, time, interest, through simple edge and node filtering; Say after restricting nodes to given FIP areas, for the `Vice President` job we find in its neighborhood the `CEO` role. Using graph metrics, here we find that a `CEO` role has a low output edge to input edge ratio which is a heuristic for a desirable role to transition to within a career. In this case we recommend to `Vice Presidents` that they consider `CEO` roles as a next step and identify critical skills they lack that are found exclusive to `CEOs`.
+* Implementation: Initial attempt requires an adjacency  matrix of jobs, skills, FIP codes and quarters. Nodes need to be normalized to `uuids`, etc.
+
+### Design: General Areas of Relevance 
 * Geographic relevance: frequency of skill occurrence within Metropolitan Statistical Area (MSA), interested in outliers: very high and very low frequency skill occurrences
 See: [Jobs Design Doc: Skill Relevance](https://github.com/workforce-data-initiative/skills-api/wiki/Design-Doc:-Geographic-filtering#skill-endpoints) for an intersection between Jobs and Skill relevance 
 * Occupational relevance: criticality to an occupation, centrality measure of skill clusters
