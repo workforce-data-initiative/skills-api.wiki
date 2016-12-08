@@ -14,7 +14,8 @@ note: this needs to fleshed out, putting in core ideas for now
 ### Design: Open problems
 * Are there ways to share data partner data openly that still respect privacy? (snippets)
 * If not are there data sources of open job content that we can use (USAJobs, etc)
-* Who do we get to label data?
+* Who do we get to label data? How do we reduce uncertainty about the quality of their work? 
+* How many different raters should see an item before it's considered 'done'?
 
 ### Design: Implementation
 * Design for load, uses probably fragile researchy python libraries
