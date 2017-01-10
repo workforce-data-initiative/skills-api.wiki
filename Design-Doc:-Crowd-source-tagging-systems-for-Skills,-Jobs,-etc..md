@@ -11,14 +11,20 @@ note: this needs to fleshed out, putting in core ideas for now
 * Designed to respect data partner privacy
 * Reduce labeling load by leveraging machine learning techniques (e.g. Active Learning)
 
-### Design: Open problems
-* Are there ways to share data partner data openly that still respect privacy? (snippets)
-* If not are there data sources of open job content that we can use (USAJobs, etc)
-* Who do we get to label data? 
-* What steps do we take to insure the quality/veracity of the data?
-* When do we know that we're done (striking a balance between completeness & pragmatism)?
+### Design: Data Sources for Skill Labelling 
+* Use the following data partners that allow public access:
+
+* USAJobs
+* Virginia
+* National Labor Exchange (NLX)
+* ONET
 
 ### Design: Implementation
-* Design for load, uses probably fragile researchy python libraries
+* First pass: Look into standing up NextML on a tiny EC instance
+* First pass: Investigate streaming/out of core active learning algorithms (can't really store all of the data partner data on the active learner system)
+* First pass: What simple user, result tests can we preform? Say, labelling N skills and see what it learns?
+* Second pass: What tweaks/architecture redesigns are needed for the Workforce Data Initiative use case?
+
+### Libraries of Interest
 * Pool Based Active Learning: https://github.com/ntucllab/libact ?
 * NextML, http://nextml.org/
