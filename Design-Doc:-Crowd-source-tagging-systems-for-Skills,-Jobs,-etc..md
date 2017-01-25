@@ -24,7 +24,9 @@ note: this needs to fleshed out, putting in core ideas for now
 * First pass: Investigate streaming/out of core active learning algorithms (can't really store all of the data partner data on the active learner system)
 * First pass: What simple user, result tests can we preform? Say, labelling N skills and see what it learns?
   * Definitely good to test small, since if we actually involve turkers, we will have to be responsive to any inquiries (one of the many unspoken rules of turking). 
+  * Ideas for what to present to the user: sentences or phrases that 'we' think contain a skill (context is king). 
 * Second pass: What tweaks/architecture redesigns are needed for the Workforce Data Initiative use case?
+
 
 ### Libraries of Interest
 * Pool Based Active Learning: https://github.com/ntucllab/libact ?
