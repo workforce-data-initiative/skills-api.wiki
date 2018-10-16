@@ -210,7 +210,7 @@ curl -X GET /path/to/api/v1/jobs/autocomplete?ends_with="software"
 
 #### Retrieve a collection of "unusual" job titles based on a partial or full match of a specified title. 
 ```
-curl -X GET /path/to/api/v1/jobs/normalize?title="ninja"
+curl -X GET /path/to/api/v1/jobs/normalize?job_title="ninja"
 ```
 ```
 [
