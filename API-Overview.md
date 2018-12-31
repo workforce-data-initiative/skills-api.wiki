@@ -165,7 +165,7 @@ curl -X GET /path/to/api/v1/jobs/autocomplete?contains="software"
 ```
 #### Retrieve a collection of job titles that end with a specific string. 
 ```
-curl -X GET /path/to/api/v1/jobs/autocomplete?ends_with="software"
+curl -X GET /path/to/api/v1/jobs/autocomplete?ends_with="manager"
 ```
 ```
 [
