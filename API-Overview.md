@@ -433,7 +433,7 @@ curl -X GET /path/to/api/v1/skills/autocomplete?ends_with="java"
 
 #### Retrieve a collection of skill names that match a given string.
 ```
-curl -X GET /path/to/api/v1/skills/normalize?title="java"
+curl -X GET /path/to/api/v1/skills/normalize?skill_name="java"
 ```
 ```
 [
